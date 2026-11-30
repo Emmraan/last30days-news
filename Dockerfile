@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:26.13.0-slim AS build
+FROM node:26.13.1-slim AS build
 WORKDIR /app
 # Node 26 does not bundle Corepack; install the pinned pnpm once.
 RUN npm install --global pnpm@12.16.1
@@ -10,7 +10,7 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build && pnpm build:landing
 
-FROM node:26.13.0-slim AS runtime
+FROM node:26.13.1-slim AS runtime
 ENV NODE_ENV=production \
     L30_DEPLOYED=1 \
     L30_DATA_DIR=/data \
